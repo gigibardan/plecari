@@ -9,8 +9,17 @@ import {Breadcrumbs} from '@/components/Breadcrumbs';
 
 type Props = {params: Promise<{locale: string; slug: string}>};
 
+// Pagini mutate în afara /legal/ → path-ul lor nou.
+// Rămân randabile aici ca plasă de siguranță (redirect-ul 301 din
+// next.config.ts le prinde oricum), dar NU se pre-generează, NU intră în
+// sitemap și au canonical către ruta nouă — ca să nu apară conținut duplicat
+// dacă vreun crawler ajunge totuși pe URL-ul vechi.
+const MOVED: Record<string, string> = {despre: '/despre'};
+
 export function generateStaticParams() {
-  return pages.map((p) => ({locale: p.locale, slug: p.slug}));
+  return pages
+    .filter((p) => MOVED[p.slug] === undefined)
+    .map((p) => ({locale: p.locale, slug: p.slug}));
 }
 
 function findPage(locale: string, slug: string) {
@@ -24,7 +33,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return {
     title: p.title,
     description: p.description,
-    alternates: getAlternates(locale, `/legal/${slug}`)
+    alternates: getAlternates(locale, MOVED[slug] ?? `/legal/${slug}`)
   };
 }
 

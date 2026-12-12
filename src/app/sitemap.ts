@@ -63,9 +63,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  // ── Pagina Despre ─────────────────────────────────────────────────────────
+  // Rută proprie (/{locale}/despre), nu /legal/. Vechiul URL face 301, deci NU
+  // are ce căuta în sitemap — un sitemap care listează URL-uri care redirectează
+  // e exact ce raportează Ahrefs ca eroare.
+  const MOVED_PAGES: Record<string, string> = {despre: '/despre'};
+
+  for (const [slug, path] of Object.entries(MOVED_PAGES)) {
+    const group = pages.filter((p) => p.slug === slug);
+    if (group.length === 0) continue;
+
+    const languages: Record<string, string> = {};
+    for (const p of group) languages[p.locale] = `${SITE_URL}/${p.locale}${path}`;
+    const def = group.find((p) => p.locale === DEFAULT_LOCALE) ?? group[0];
+    languages['x-default'] = `${SITE_URL}/${def.locale}${path}`;
+
+    for (const p of group) {
+      entries.push({
+        url: `${SITE_URL}/${p.locale}${path}`,
+        lastModified: p.updated ? new Date(p.updated) : new Date(),
+        alternates: { languages }
+      });
+    }
+  }
+
   // ── Pagini legale ─────────────────────────────────────────────────────────
   const pageGroups = new Map<string, typeof pages>();
   for (const p of pages) {
+    if (MOVED_PAGES[p.slug] !== undefined) continue;
     if (!pageGroups.has(p.slug)) pageGroups.set(p.slug, []);
     pageGroups.get(p.slug)!.push(p);
   }

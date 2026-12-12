@@ -5,25 +5,39 @@ import {SITE_URL, SITE_NAME} from '@/config/site';
 
 type FaqItem = {question: string; answer: string};
 
+// Autorul site-ului. `@id` e IDENTIC cu Person-ul din pagina Despre
+// (content/pages/despre.*.mdx), ca Google să lege autorul fiecărui articol de
+// entitatea din pagina de autor, în loc să vadă două persoane fără legătură
+// care se întâmplă să aibă același nume.
 const AUTHOR_PERSON = {
   '@type': 'Person' as const,
-  name: 'Radu Cristescu',
-  url: `${SITE_URL}/ro/legal/despre`
+  '@id': `${SITE_URL}/#gigi-bardan`,
+  name: 'Gigi Bardan',
+  url: `${SITE_URL}/ro/despre`
 };
 
+// `logo.png` NU există în /public — trimitea la 404 în schema de pe fiecare
+// pagină. Folosim iconița de 512×512 care există, peste minimul cerut de Google.
 const PUBLISHER = {
   '@type': 'Organization' as const,
+  '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  logo: {'@type': 'ImageObject' as const, url: `${SITE_URL}/logo.png`}
+  logo: {
+    '@type': 'ImageObject' as const,
+    url: `${SITE_URL}/web-app-manifest-512x512.png`
+  }
 };
 
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    // `@id` ca paginile care scriu {"@id": ".../#organization"} să se lege de
+    // organizația asta, nu să lase o referință în aer.
+    '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: `${SITE_URL}/web-app-manifest-512x512.png`,
     founder: AUTHOR_PERSON
   };
 }

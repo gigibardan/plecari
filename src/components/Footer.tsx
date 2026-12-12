@@ -59,7 +59,7 @@ export function Footer({locale}: {locale: string}) {
           <h3>Info</h3>
           <ul>
             <li>
-              <Link href="/legal/despre" prefetch={false}>
+              <Link href="/despre" prefetch={false}>
                 {l === 'en' ? 'About' : 'Despre'}
               </Link>
             </li>

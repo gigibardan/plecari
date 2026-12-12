@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       // ── Homepage ──────────────────────────────────────────────────────────
       { source: '/', destination: '/ro', permanent: false },
 
+      // ── Pagina Despre: mutată din /legal/ în rădăcina locale-ului ────────
+      { source: '/ro/legal/despre', destination: '/ro/despre', permanent: true },
+      { source: '/en/legal/despre', destination: '/en/despre', permanent: true },
+
       // ── Articole ajunse greșit în /legal/ ─────────────────────────────────
       { source: '/ro/legal/croaziera-insulele-grecesti-2026', destination: '/ro/croaziere/croaziera-insulele-grecesti-2026', permanent: true },
       { source: '/ro/legal/city-break-londra-bucuresti-2026', destination: '/ro/city-breaks/city-break-londra-bucuresti-2026', permanent: true },

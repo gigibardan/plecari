@@ -6,25 +6,10 @@
 // compară structured data cu ce vede efectiv în pagină, iar pe un site de
 // afiliere pragul E-E-A-T e mai ridicat.
 //
-// Datele sunt formatate cu un tabel de luni, nu cu Intl.DateTimeFormat,
-// ca rezultatul să nu depindă de ce ICU are serverul de build.
+// Datele sunt formatate prin formatLongDate (src/lib/date.ts), nu cu
+// Intl.DateTimeFormat, ca rezultatul să nu depindă de ICU-ul serverului.
 
-const MONTHS: Record<'ro' | 'en', string[]> = {
-  ro: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie',
-       'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'],
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-       'August', 'September', 'October', 'November', 'December']
-};
-
-/** '2026-07-09' -> '9 iulie 2026' / '9 July 2026'. Întoarce null dacă data e invalidă. */
-function formatDate(iso: string | undefined, l: 'ro' | 'en') {
-  if (!iso) return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-  if (!m) return null;
-  const month = MONTHS[l][Number(m[2]) - 1];
-  if (!month) return null;
-  return `${Number(m[3])} ${month} ${m[1]}`;
-}
+import { formatLongDate } from '@/lib/date';
 
 export function ArticleByline({
   locale,
@@ -36,11 +21,11 @@ export function ArticleByline({
   dateModified?: string;
 }) {
   const l: 'ro' | 'en' = locale === 'en' ? 'en' : 'ro';
-  const published = formatDate(datePublished, l);
+  const published = formatLongDate(datePublished, l);
   // Nu afișăm "Actualizat" când e aceeași zi cu publicarea: 78 de articole nu au
   // dateModified, iar o dată de actualizare inventată e un semnal fals.
   const updated =
-    dateModified && dateModified !== datePublished ? formatDate(dateModified, l) : null;
+    dateModified && dateModified !== datePublished ? formatLongDate(dateModified, l) : null;
 
   return (
     <p className="article-byline">

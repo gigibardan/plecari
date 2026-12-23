@@ -2552,3 +2552,27 @@ kbd {
   }
   .author-box-photo { width: 44px; height: 44px; }
 }
+
+/* ============================================================
+   TABELE din markdown — container scrollabil (src/lib/html.ts)
+   Fara el, un tabel de 381px impingea ÎNTREAGA pagina lateral pe mobil
+   (612px latime reala la ecran de 375px), in 346 din 366 de articole.
+   Acelasi tipar ca .compare-table-wrap, aplicat tabelelor din continut.
+   ============================================================ */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+/* tabelul isi preia marginea si umbra de la container */
+.table-scroll table,
+.article .table-scroll table,
+.legal .table-scroll table {
+  margin: 0;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 100%;
+  width: max-content;
+}

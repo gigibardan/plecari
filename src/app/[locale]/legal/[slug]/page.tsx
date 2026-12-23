@@ -6,6 +6,8 @@ import {setRequestLocale} from 'next-intl/server';
 import {pages} from '@/lib/content';
 import {getAlternates} from '@/lib/metadata';
 import {Breadcrumbs} from '@/components/Breadcrumbs';
+import {wrapTables} from '@/lib/html';
+import {formatLongDate} from '@/lib/date';
 
 type Props = {params: Promise<{locale: string; slug: string}>};
 
@@ -56,11 +58,12 @@ export default function LegalPage({params}: Props) {
       <h1>{p.title}</h1>
       {p.updated && (
         <p style={{color: '#6f6154', fontSize: '.9rem'}}>
-          {locale === 'en' ? 'Last updated' : 'Ultima actualizare'}: {p.updated}
+          {locale === 'en' ? 'Last updated' : 'Ultima actualizare'}:{' '}
+          {formatLongDate(p.updated, locale) ?? p.updated}
         </p>
       )}
       {/* HTML compilat la build din markdown — fără new Function */}
-      <div dangerouslySetInnerHTML={{__html: p.body}} />
+      <div dangerouslySetInnerHTML={{__html: wrapTables(p.body)}} />
     </main>
   );
 }

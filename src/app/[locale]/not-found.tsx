@@ -28,6 +28,19 @@ export default async function NotFound() {
 
   return (
     <main className="nf">
+      {/* not-found.tsx nu suporta generateMetadata in App Router.
+          <meta> se ridica in <head> prin React 19 si functioneaza, dar <title>
+          NU: Next emite deja unul din metadata layout-ului, iar React nu adauga
+          al doilea — verificat pe build, tab-ul ramanea "Plecări". Singura cale
+          din server component e sa-l setam dupa hidratare. */}
+      <meta name="robots" content="noindex, follow" />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.title=${JSON.stringify(
+            en ? 'Page not found — Plecări' : 'Pagina nu a fost găsită — Plecări'
+          )}`
+        }}
+      />
       <div className="nf-inner">
         <p className="nf-code" aria-hidden="true">
           404

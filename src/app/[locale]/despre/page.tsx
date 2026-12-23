@@ -15,6 +15,7 @@ import { pages } from '@/lib/content';
 import { getAlternates } from '@/lib/metadata';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { wrapTables } from '@/lib/html';
+import { wrapImages } from '@/lib/images';
 import { formatLongDate } from '@/lib/date';
 
 const SLUG = 'despre';
@@ -67,7 +68,7 @@ export default function AboutPage({ params }: Props) {
         </p>
       )}
       {/* HTML compilat la build din markdown — fără new Function */}
-      <div dangerouslySetInnerHTML={{ __html: wrapTables(p.body) }} />
+      <div dangerouslySetInnerHTML={{ __html: wrapImages(wrapTables(p.body)) }} />
     </main>
   );
 }

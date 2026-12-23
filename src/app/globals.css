@@ -2576,3 +2576,60 @@ kbd {
   min-width: 100%;
   width: max-content;
 }
+
+/* ---------------------------------------------------------------------------
+   Imagini în corpul articolului (.article-figure)
+   Generate de wrapImages() din src/lib/images.ts: <p><img></p> + paragraful
+   în italic de după devin <figure> + <figcaption>.
+   width/height sunt mereu 1200x675, deci browserul rezervă spațiul din start
+   și nu mai există layout shift la încărcare.
+--------------------------------------------------------------------------- */
+.article-figure {
+  margin: 2.25rem 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  /* Ton de fundal cât timp imaginea se descarcă — fără flash alb pe cream. */
+  background: var(--sand);
+}
+
+.article-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.article-figure .figure-credit {
+  display: inline;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--ink-soft) 65%, var(--cream));
+}
+
+/* Legenda stă lipită de imagine, nu plutind între paragrafe. */
+.article-figure + p {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .article-figure {
+    margin: 1.75rem 0;
+  }
+  .article-figure img {
+    border-radius: var(--radius-sm);
+  }
+  .article-figure figcaption {
+    font-size: 0.82rem;
+  }
+  /* Pe ecran îngust creditul poate rupe rândul, altfel iese din coloană. */
+  .article-figure .figure-credit {
+    white-space: normal;
+  }
+}

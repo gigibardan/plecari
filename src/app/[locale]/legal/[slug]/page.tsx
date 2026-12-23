@@ -7,6 +7,7 @@ import {pages} from '@/lib/content';
 import {getAlternates} from '@/lib/metadata';
 import {Breadcrumbs} from '@/components/Breadcrumbs';
 import {wrapTables} from '@/lib/html';
+import {wrapImages} from '@/lib/images';
 import {formatLongDate} from '@/lib/date';
 
 type Props = {params: Promise<{locale: string; slug: string}>};
@@ -63,7 +64,7 @@ export default function LegalPage({params}: Props) {
         </p>
       )}
       {/* HTML compilat la build din markdown — fără new Function */}
-      <div dangerouslySetInnerHTML={{__html: wrapTables(p.body)}} />
+      <div dangerouslySetInnerHTML={{__html: wrapImages(wrapTables(p.body))}} />
     </main>
   );
 }

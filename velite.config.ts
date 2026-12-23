@@ -16,6 +16,10 @@ export default defineConfig({
       pattern: 'articles/**/*.mdx',
       schema: s.object({
         title: s.string().max(120),
+        // Titlu scurt DOAR pentru <title> si OG. H1-ul vizibil ramane `title`,
+        // lung si descriptiv pentru cititor. Google taie pe la ~60 de caractere,
+        // asa ca aici limita e 65. Optional: fara el se foloseste `title`.
+        seoTitle: s.string().max(65).optional(),
         description: s.string().max(200),
         locale: s.enum(['ro', 'en']),
         vertical: s.string(),

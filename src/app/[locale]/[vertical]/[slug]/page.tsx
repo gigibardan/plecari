@@ -60,13 +60,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
 
   const ogImage = getOgImage(vertical);
+  // Titlul din tab si din SERP. `seoTitle` e optional in frontmatter: cand
+  // exista, H1-ul ramane cel lung si descriptiv, iar Google primeste varianta
+  // scurta, care nu se taie.
+  const metaTitle = a.seoTitle ?? a.title;
 
   return {
-    title: a.title,
+    title: metaTitle,
     description: a.description,
     alternates: getArticleAlternates(locale, vertical, slug),
     openGraph: {
-      title: a.title,
+      title: metaTitle,
       description: a.description,
       url: `${SITE_URL}/${locale}/${vertical}/${slug}`,
       siteName: 'Plecări',
@@ -78,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: a.title,
+      title: metaTitle,
       description: a.description,
       images: [ogImage]
     }

@@ -13,6 +13,7 @@ import { articles } from '@/lib/content';
 import { getArticleAlternates } from '@/lib/metadata';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FAQ } from '@/components/FAQ';
+import { ArticleByline, AuthorBox } from '@/components/ArticleAuthor';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { AffiliateButton } from '@/components/AffiliateButton';
 import { JsonLd } from '@/components/JsonLd';
@@ -123,7 +124,8 @@ export default function ArticlePage({ params }: Props) {
             urlPath: `/${locale}/${vertical}/${slug}`,
             datePublished: a.datePublished,
             dateModified: a.dateModified,
-            image: getOgImage(vertical)
+            image: getOgImage(vertical),
+            locale
           })}
         />
 
@@ -151,6 +153,12 @@ export default function ArticlePage({ params }: Props) {
         )}
 
         <h1>{a.title}</h1>
+
+        <ArticleByline
+          locale={locale}
+          datePublished={a.datePublished}
+          dateModified={a.dateModified}
+        />
 
         {a.answer && <AnswerBox>{a.answer}</AnswerBox>}
 
@@ -224,6 +232,8 @@ export default function ArticlePage({ params }: Props) {
         )}
 
         <AffiliateDisclosure />
+
+        <AuthorBox locale={locale} />
 
         <RelatedArticles
           locale={locale}

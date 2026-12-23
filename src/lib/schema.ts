@@ -13,7 +13,15 @@ const AUTHOR_PERSON = {
   '@type': 'Person' as const,
   '@id': `${SITE_URL}/#gigi-bardan`,
   name: 'Gigi Bardan',
-  url: `${SITE_URL}/ro/despre`
+  url: `${SITE_URL}/ro/despre`,
+  // Aceleasi valori ca Person-ul din content/pages/despre.*.mdx. Au acelasi
+  // `@id`, deci Google le uneste intr-o singura entitate; repetate aici,
+  // fiecare articol duce semnalul mai departe, nu doar pagina Despre.
+  image: `${SITE_URL}/gigi-bardan.webp`,
+  sameAs: [
+    'https://www.jinfotours.ro/experiente/autor/gigi-bardan/',
+    'https://www.arkyedu.com/despre/'
+  ]
 };
 
 // `logo.png` NU există în /public — trimitea la 404 în schema de pe fiecare
@@ -50,13 +58,21 @@ export function articleSchema(opts: {
   dateModified?: string;
   author?: string;
   image?: string;
+  locale?: string;
 }) {
+  const url = `${SITE_URL}${opts.urlPath}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: opts.title,
     description: opts.description,
-    url: `${SITE_URL}${opts.urlPath}`,
+    url,
+    // `mainEntityOfPage` leaga articolul de pagina pe care sta, `isPartOf` de
+    // site. Fara ele, Article-ul statea suspendat, fara legatura cu WebSite-ul
+    // si Organization-ul declarate pe aceeasi pagina.
+    mainEntityOfPage: {'@type': 'WebPage', '@id': url},
+    isPartOf: {'@id': `${SITE_URL}/#website`},
+    inLanguage: opts.locale === 'en' ? 'en-US' : 'ro-RO',
     datePublished: opts.datePublished,
     dateModified: opts.dateModified ?? opts.datePublished,
     author: opts.author
@@ -165,14 +181,19 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    // `@id` ca articolele sa se poata lega de site prin isPartOf, in loc sa
+    // lase o referinta in aer.
+    '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
     inLanguage: ['ro', 'en'],
     potentialAction: {
       '@type': 'SearchAction',
+      // Era /ro/zboruri?q= — hub-ul de zboruri nu citeste ?q, deci sitelinks
+      // searchbox trimitea in gol. Pagina de cautare e /ro/search.
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/ro/zboruri?q={search_term_string}`
+        urlTemplate: `${SITE_URL}/ro/search?q={search_term_string}`
       },
       'query-input': 'required name=search_term_string'
     }

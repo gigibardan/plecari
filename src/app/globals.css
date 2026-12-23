@@ -2449,8 +2449,11 @@ kbd {
   }
   .hero-wrap {
     width: 100%;
-    padding-top: clamp(1.5rem, 2.6vw, 2.1rem);
-    padding-bottom: clamp(2rem, 3.2vw, 2.9rem);
+    padding-top: clamp(1.25rem, 2.2vw, 1.75rem);
+    /* Valul e absolut la baza hero-ului si are clamp(35px, 5vw, 70px).
+       Legam padding-ul de aceeasi formula + aer, altfel caseta de cautare
+       ajunge peste val la latimi mari (exact ce se intampla inainte). */
+    padding-bottom: calc(clamp(35px, 5vw, 70px) + 1.5rem);
   }
   .hero-title {
     font-size: clamp(1.9rem, 3.9vw, 2.6rem);
@@ -2464,4 +2467,88 @@ kbd {
   .hero-search .search-widget > h2 {
     font-size: clamp(1.2rem, 2.1vw, 1.55rem);
   }
+}
+
+/* ============================================================
+   SEMNĂTURA AUTORULUI pe articole (ArticleAuthor.tsx)
+   Discret intenționat: semnalul contează pentru cititor și pentru Google,
+   dar nu trebuie să concureze cu titlul sau cu primul paragraf.
+   ============================================================ */
+.article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: -0.4rem 0 1.6rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.article-byline-author {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--clay) 45%, transparent);
+}
+.article-byline-author:hover,
+.article-byline-author:focus-visible {
+  color: var(--clay);
+  border-bottom-color: var(--clay);
+}
+.article-byline-dot {
+  color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.article-byline time {
+  white-space: nowrap;
+}
+
+.author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  margin: 2.5rem 0 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--sand);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.author-box-photo {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.author-box-name {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.author-box-bio {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.author-box-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+}
+.author-box-link:hover,
+.author-box-link:focus-visible {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .author-box {
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+  .author-box-photo { width: 44px; height: 44px; }
 }

@@ -160,7 +160,7 @@ export default function HomePage({ params }: Props) {
         <div className="hero-veil" />
 
         <div className="hero-wrap">
-          <p className="hero-eyebrow">Plecări</p>
+          {/* eyebrow "Plecări" scos: numele e deja in logoul din header */}
           <h1 className="hero-title">
             {titleWords.map((word, i) => (
               <span

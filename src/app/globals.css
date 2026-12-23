@@ -574,14 +574,6 @@ button.primary:hover,
   position: relative;
 }
 /* Litera ca fallback (vizibilă doar fără imagine) */
-.dest-initial {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: rgba(255, 255, 255, 0.85);
-  position: relative;
-  z-index: 1;
-}
 .dest-item:hover .dest-circle {
   transform: scale(1.08);
   box-shadow: 0 4px 18px rgba(43, 32, 24, 0.2);
@@ -638,7 +630,9 @@ html { scroll-behavior: smooth; }
    ============================================================ */
 .verticals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  /* 280px => 3 coloane la 1120px (3x3 echilibrat pentru cele 9 verticale),
+     2 coloane pe tablete. Cu 220px ieseau 4 coloane => ultimul rand cu 1 card. */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
 }
  
@@ -1382,23 +1376,29 @@ html { scroll-behavior: smooth; }
 .partner-link {
   display: inline-flex;
   align-items: center;
-  opacity: 0.35;
-  filter: grayscale(1);
-  transition: opacity 0.25s, filter 0.25s;
+  justify-content: center;
+  /* tinta de atins decenta pe mobil (era 66x22) */
+  min-width: 44px;
+  min-height: 44px;
+  opacity: 0.6;
+  filter: grayscale(0.45);
+  transition: opacity 0.25s, filter 0.25s, transform 0.25s;
 }
-.partner-link:hover {
-  opacity: 0.85;
+.partner-link:hover,
+.partner-link:focus-visible {
+  opacity: 1;
   filter: grayscale(0);
+  transform: translateY(-2px);
 }
 .partner-link img {
-  height: 28px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
  
 @media (max-width: 480px) {
   .partners-track { gap: 1.25rem 1.5rem; }
-  .partner-link img { height: 22px; }
+  .partner-link img { height: 32px; }
 }
 
 /* ============================================================

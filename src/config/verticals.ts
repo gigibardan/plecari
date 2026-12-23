@@ -142,7 +142,7 @@ export const VERTICALS: Vertical[] = [
       ro: 'Ghiduri tematice de călătorie — Interrail, târguri de Crăciun, turism fotbalistic, acte și aplicații utile.',
       en: 'Themed travel guides — Interrail, Christmas markets, football tourism, documents and useful apps.'
     },
-    image: '/verticals/city-breaks.webp',
+    image: '/verticals/calatorii.webp',
     widget: '',
     widgetHeight: 200,
     cta: [

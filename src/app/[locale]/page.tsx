@@ -17,14 +17,14 @@ const HERO_WIDGET_SRC =
 
 /* ── Destinații populare ── */
 const DESTINATIONS = [
-  { city: 'Roma', slug: 'experiente/ce-sa-faci-in-roma', color: '#C15540', initial: 'R' },
-  { city: 'Istanbul', slug: 'experiente/ce-sa-faci-in-istanbul', color: '#1F5E56', initial: 'I' },
-  { city: 'Barcelona', slug: 'experiente/ce-sa-faci-in-barcelona', color: '#8B2252', initial: 'B' },
-  { city: 'Paris', slug: 'experiente/ce-sa-faci-in-paris', color: '#2B2018', initial: 'P' },
-  { city: 'Atena', slug: 'experiente/ce-sa-faci-in-atena', color: '#1F5E56', initial: 'A' },
-  { city: 'Budapesta', slug: 'experiente/ce-sa-faci-in-budapesta', color: '#8B6914', initial: 'B' },
-  { city: 'Praga', slug: 'experiente/ce-sa-faci-in-praga', color: '#5B2D8E', initial: 'P' },
-  { city: 'Viena', slug: 'city-breaks/ce-sa-faci-in-viena', color: '#1A5C28', initial: 'V' },
+  { city: 'Roma', slug: 'experiente/ce-sa-faci-in-roma', color: '#C15540' },
+  { city: 'Istanbul', slug: 'experiente/ce-sa-faci-in-istanbul', color: '#1F5E56' },
+  { city: 'Barcelona', slug: 'experiente/ce-sa-faci-in-barcelona', color: '#8B2252' },
+  { city: 'Paris', slug: 'experiente/ce-sa-faci-in-paris', color: '#2B2018' },
+  { city: 'Atena', slug: 'experiente/ce-sa-faci-in-atena', color: '#1F5E56' },
+  { city: 'Budapesta', slug: 'experiente/ce-sa-faci-in-budapesta', color: '#8B6914' },
+  { city: 'Praga', slug: 'experiente/ce-sa-faci-in-praga', color: '#5B2D8E' },
+  { city: 'Viena', slug: 'experiente/ce-sa-faci-in-viena', color: '#1A5C28' },
 ];
 
 /* ── Accent per verticală ── */
@@ -37,6 +37,7 @@ const VERTICAL_ACCENT: Record<string, string> = {
   'inchirieri-auto': '#1A5C28',
   'city-breaks': '#8B2252',
   experiente: '#B8860B',
+  calatorii: '#1F4E6E',
 };
 
 /* ── SVG-uri line-art per verticală ── */
@@ -101,6 +102,12 @@ const ICONS: Record<string, React.ReactElement> = {
       <path d="M16 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" />
       <circle cx="16" cy="23" r="3" />
       <path d="M10 28c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    </svg>
+  ),
+  calatorii: (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3V8z" />
+      <path d="M12 5v19M20 8v19" />
     </svg>
   ),
 };
@@ -221,11 +228,7 @@ export default function HomePage({ params }: Props) {
                       backgroundImage: `url(/destinations/${d.city.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.webp)`
                     } as React.CSSProperties
                   }
-                >
-                  <span className="dest-initial" aria-hidden="true">
-                    {d.initial}
-                  </span>
-                </span>
+                />
                 <span className="dest-name">{d.city}</span>
               </Link>
             ))}
@@ -499,6 +502,15 @@ export default function HomePage({ params }: Props) {
               <span className="inspo-title">Roma</span>
             </Link>
             <Link
+              href="/experiente/ce-sa-faci-in-paris"
+              className="inspo-card inspo-card--wide"
+              prefetch={false}
+              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80')" }}
+            >
+              <span className="inspo-label">City break</span>
+              <span className="inspo-title">Paris</span>
+            </Link>
+            <Link
               href="/experiente/ce-sa-faci-in-barcelona"
               className="inspo-card"
               prefetch={false}
@@ -508,13 +520,13 @@ export default function HomePage({ params }: Props) {
               <span className="inspo-title">Barcelona</span>
             </Link>
             <Link
-              href="/experiente/ce-sa-faci-in-paris"
-              className="inspo-card inspo-card--wide"
+              href="/experiente/ce-sa-faci-in-praga"
+              className="inspo-card"
               prefetch={false}
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80')" }}
+              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1541849546-216549ae216d?w=400&q=80')" }}
             >
               <span className="inspo-label">City break</span>
-              <span className="inspo-title">Paris</span>
+              <span className="inspo-title">Praga</span>
             </Link>
           </div>
         </section>
@@ -563,22 +575,22 @@ export default function HomePage({ params }: Props) {
           </p>
           <div className="partners-track">
             <a href="https://www.anrdoezrs.net/click-101821346-7299361" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/cruisedirect.webp" alt="CruiseDirect" width="120" height="40" loading="lazy" />
+              <img src="/partners/cruisedirect.webp" alt="CruiseDirect" width="56" height="56" loading="lazy" />
             </a>
             <a href="https://www.getyourguide.com/?partner_id=EKAA80H" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/getyourguide.webp" alt="GetYourGuide" width="120" height="40" loading="lazy" />
+              <img src="/partners/getyourguide.webp" alt="GetYourGuide" width="80" height="80" loading="lazy" />
             </a>
             <a href="https://airalo.tpo.mx/mYekFAo3" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/airalo.webp" alt="Airalo" width="120" height="40" loading="lazy" />
+              <img src="/partners/airalo.webp" alt="Airalo" width="56" height="56" loading="lazy" />
             </a>
             <a href="https://saily.tpo.mx/3mxe5Ao3" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/saily.webp" alt="Saily" width="120" height="40" loading="lazy" />
+              <img src="/partners/saily.webp" alt="Saily" width="56" height="56" loading="lazy" />
             </a>
             <a href="https://ektatraveling.tpo.mx/uU7jZ5jK" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/ekta.webp" alt="EKTA Travel Insurance" width="120" height="40" loading="lazy" />
+              <img src="/partners/ekta.webp" alt="EKTA Travel Insurance" width="56" height="56" loading="lazy" />
             </a>
             <a href="https://aviasales.tpo.mx/k7yrWro3?marker=547266" target="_blank" rel="noopener noreferrer" className="partner-link">
-              <img src="/partners/kiwi.webp" alt="Kiwi.com" width="120" height="40" loading="lazy" />
+              <img src="/partners/kiwi.webp" alt="Kiwi.com" width="68" height="56" loading="lazy" />
             </a>
           </div>
         </div>

@@ -101,7 +101,7 @@ export default function VerticalHub({ params }: Props) {
         <Breadcrumbs
           locale={locale}
           items={[
-            { name: 'Acasă', path: '/' },
+            { name: l === 'en' ? 'Home' : 'Acasă', path: '/' },
             { name: v.label[l], path: `/${vertical}` }
           ]}
         />

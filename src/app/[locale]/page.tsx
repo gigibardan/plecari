@@ -176,6 +176,7 @@ export default function HomePage({ params }: Props) {
 
           {/* Desktop: widget cu glassmorphism */}
           <div className="hero-search">
+            {/* eager: e deasupra foldului, n-are rost sa asteptam IntersectionObserver */}
             <SearchWidget
               title={
                 l === 'en'
@@ -184,6 +185,8 @@ export default function HomePage({ params }: Props) {
               }
               scriptSrc={HERO_WIDGET_SRC}
               minHeight={200}
+              eager
+              fallbackHref={`/${locale}/zboruri`}
             />
           </div>
 
@@ -502,15 +505,6 @@ export default function HomePage({ params }: Props) {
               <span className="inspo-title">Roma</span>
             </Link>
             <Link
-              href="/experiente/ce-sa-faci-in-paris"
-              className="inspo-card inspo-card--wide"
-              prefetch={false}
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80')" }}
-            >
-              <span className="inspo-label">City break</span>
-              <span className="inspo-title">Paris</span>
-            </Link>
-            <Link
               href="/experiente/ce-sa-faci-in-barcelona"
               className="inspo-card"
               prefetch={false}
@@ -527,6 +521,15 @@ export default function HomePage({ params }: Props) {
             >
               <span className="inspo-label">City break</span>
               <span className="inspo-title">Praga</span>
+            </Link>
+            <Link
+              href="/experiente/ce-sa-faci-in-paris"
+              className="inspo-card inspo-card--wide"
+              prefetch={false}
+              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80')" }}
+            >
+              <span className="inspo-label">City break</span>
+              <span className="inspo-title">Paris</span>
             </Link>
           </div>
         </section>

@@ -2212,3 +2212,256 @@ kbd {
     font-size: 1.15rem;
   }
 }
+/* ============================================================
+   404 — pagina not-found brandată (src/app/[locale]/not-found.tsx)
+   ============================================================ */
+.nf {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.nf-inner {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+}
+
+.nf-code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 16vw, 8rem);
+  line-height: 0.9;
+  margin: 0 0 1rem;
+  /* contur, nu bloc plin: numărul dă contextul fără să fure atenția titlului */
+  color: transparent;
+  -webkit-text-stroke: 2px var(--clay);
+  opacity: 0.45;
+  letter-spacing: 0.02em;
+}
+
+.nf-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+}
+
+.nf-sub {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 auto 2rem;
+  max-width: 46ch;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+.nf-btn:hover,
+.nf-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--clay);
+}
+
+.nf-btn--primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.nf-btn--primary:hover,
+.nf-btn--primary:focus-visible {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.nf-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+
+.nf-verticals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.nf-verticals a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nf-verticals a:hover,
+.nf-verticals a:focus-visible {
+  background: var(--clay);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .nf { padding: 2.5rem 1.25rem 3.5rem; }
+  .nf-actions { flex-direction: column; }
+  .nf-btn { width: 100%; }
+}
+
+/* ============================================================
+   WIDGET — schelet de încărcare + fallback (SearchWidget.tsx)
+   Scriptul terț poate întârzia câteva secunde sau poate fi blocat de un
+   ad-blocker; fără astea rămânea o casetă goală care arăta ca un bug.
+   ============================================================ */
+.search-widget-slot { position: relative; }
+
+.widget-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+.widget-skeleton-row,
+.widget-skeleton-btn {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 7%, transparent) 25%,
+    color-mix(in srgb, var(--ink) 13%, transparent) 37%,
+    color-mix(in srgb, var(--ink) 7%, transparent) 63%
+  );
+  background-size: 400% 100%;
+  animation: widget-shimmer 1.4s ease-in-out infinite;
+}
+.widget-skeleton-row { height: 46px; }
+.widget-skeleton-row:nth-child(2) { width: 70%; }
+.widget-skeleton-btn { height: 46px; width: 45%; align-self: center; }
+
+@keyframes widget-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .widget-skeleton-row,
+  .widget-skeleton-btn { animation: none; }
+}
+
+.widget-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  background: var(--sand);
+  border: 1px dashed color-mix(in srgb, var(--clay) 40%, var(--line));
+  border-radius: var(--radius);
+}
+.widget-fallback p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 42ch;
+}
+.widget-fallback a.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.widget-fallback a.primary:hover,
+.widget-fallback a.primary:focus-visible { background: var(--teal-dark); }
+
+/* ============================================================
+   HERO — înălțime redusă pe desktop (era ~97vh, nu se vedea nimic sub fold)
+   ============================================================ */
+
+/* Titlul din caseta de căutare moștenea regula globală
+   `h2 { margin: 1.8em 0 0.5em }` => 59px de spațiu mort deasupra lui,
+   în hero și în toate hub-urile. Nimeni nu l-a desenat așa. */
+.search-widget > h2 {
+  margin-top: 0;
+  margin-bottom: 0.6em;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    /* podea, nu plafon: pe monitoare înalte hero-ul se oprește la 70vh,
+       pe laptopuri scunde crește cât îi cere conținutul, fără să taie nimic */
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero-wrap {
+    width: 100%;
+    padding-top: clamp(1.5rem, 2.6vw, 2.1rem);
+    padding-bottom: clamp(2rem, 3.2vw, 2.9rem);
+  }
+  .hero-title {
+    font-size: clamp(1.9rem, 3.9vw, 2.6rem);
+  }
+  .hero-sub {
+    margin-bottom: 1.1rem;
+  }
+  .hero-search {
+    padding: 0.9rem 1.25rem 1.1rem;
+  }
+  .hero-search .search-widget > h2 {
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  }
+}

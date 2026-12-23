@@ -49,14 +49,14 @@ export default function LegalPage({params}: Props) {
       <Breadcrumbs
         locale={locale}
         items={[
-          {name: 'Acasă', path: '/'},
+          {name: locale === 'en' ? 'Home' : 'Acasă', path: '/'},
           {name: p.title, path: `/legal/${slug}`}
         ]}
       />
       <h1>{p.title}</h1>
       {p.updated && (
         <p style={{color: '#6f6154', fontSize: '.9rem'}}>
-          Ultima actualizare: {p.updated}
+          {locale === 'en' ? 'Last updated' : 'Ultima actualizare'}: {p.updated}
         </p>
       )}
       {/* HTML compilat la build din markdown — fără new Function */}

@@ -110,7 +110,7 @@ export default function ArticlePage({ params }: Props) {
         <Breadcrumbs
           locale={locale}
           items={[
-            { name: 'Acasă', path: '/' },
+            { name: l === 'en' ? 'Home' : 'Acasă', path: '/' },
             { name: verticalLabel(vertical, locale), path: `/${vertical}` },
             { name: a.title, path: `/${vertical}/${slug}` }
           ]}
@@ -217,7 +217,10 @@ export default function ArticlePage({ params }: Props) {
         )}
 
         {a.faq && a.faq.length > 0 && (
-          <FAQ heading="Întrebări frecvente" items={a.faq} />
+          <FAQ
+            heading={l === 'en' ? 'Frequently asked questions' : 'Întrebări frecvente'}
+            items={a.faq}
+          />
         )}
 
         <AffiliateDisclosure />

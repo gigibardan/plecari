@@ -8,7 +8,7 @@ type Item = {question: string; answer: string};
 
 export function FAQ({items, heading}: {items: Item[]; heading?: string}) {
   return (
-    <section className="faq" aria-label={heading ?? 'Întrebări frecvente'}>
+    <section className="faq" aria-label={heading ?? 'FAQ'}>
       {heading && <h2>{heading}</h2>}
       <JsonLd data={faqSchema(items)} />
       <dl>

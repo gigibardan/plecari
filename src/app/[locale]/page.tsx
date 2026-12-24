@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { getAlternates } from '@/lib/metadata';
 import { VERTICALS } from '@/config/verticals';
-import { articles } from '@/lib/content';
+import { articlesIndex as articles } from '@/lib/content-index';
 import { SearchWidget } from '@/components/SearchWidget';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { TrustBar } from '@/components/TrustBar';

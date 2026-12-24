@@ -4,15 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "velite && next dev",
-    "build": "velite && node scripts/generate-llms.js && next build",
+    "dev": "velite && node scripts/generate-index.js && next dev",
+    "build": "velite && node scripts/generate-index.js && node scripts/generate-llms.js && next build",
     "start": "next start",
     "lint": "next lint",
     "build:llms": "node scripts/generate-llms.js",
     "deploy": "opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare upload",
     "preview": "opennextjs-cloudflare preview",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
+    "build:index": "node scripts/generate-index.js"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.10",

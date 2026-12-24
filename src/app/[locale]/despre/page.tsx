@@ -11,7 +11,7 @@ import { use } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import { pages } from '@/lib/content';
+import { pages } from '@/lib/content-pages';
 import { getAlternates } from '@/lib/metadata';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { wrapTables } from '@/lib/html';

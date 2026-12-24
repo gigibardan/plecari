@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { articles } from '@/lib/content';
+import { articlesIndex as articles } from '@/lib/content-index';
 import { getAlternates } from '@/lib/metadata';
 import { Link } from '@/i18n/navigation';
 import { VERTICAL_SLUGS, getVertical } from '@/config/verticals';

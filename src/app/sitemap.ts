@@ -2,7 +2,10 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, LOCALES, DEFAULT_LOCALE, INDEXABLE } from '@/config/site';
 import { VERTICAL_SLUGS } from '@/config/verticals';
-import { articles, pages } from '@/lib/content';
+// Ambele importuri ocolesc `@/lib/content`, care reexportă `articles` cu tot
+// cu HTML — altfel sitemap-ul singur ar trage ~9,8 MB în bundle-ul Workerului.
+import { pages } from '@/lib/content-pages';
+import { articlesIndex as articles } from '@/lib/content-index';
 import { articleHreflang } from '@/lib/hreflang';
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,7 +1,7 @@
 // src/components/RelatedArticles.tsx
 // Server Component — articole înrudite, filtrate după verticală, exclus articolul curent
 
-import { articles } from '@/lib/content';
+import { articlesIndex as articles } from '@/lib/content-index';
 import { Link } from '@/i18n/navigation';
 import { verticalLabel } from '@/config/verticals';
 

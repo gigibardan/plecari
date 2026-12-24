@@ -2,7 +2,7 @@
 
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
-import { articlesLight } from '@/lib/content';
+import { articlesLight } from '@/lib/content-index';
 import { getAlternates } from '@/lib/metadata';
 import { SITE_URL } from '@/config/site';
 import { SearchClient } from '@/components/SearchClient';

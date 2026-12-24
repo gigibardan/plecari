@@ -11,7 +11,9 @@
 // „More than one page is linked for the same language" + „missing reciprocal".
 
 import { SITE_URL, DEFAULT_LOCALE } from '@/config/site';
-import { articles } from '@/lib/content';
+// Indexul fără `body`: aici se folosesc doar locale/vertical/slug/translationOf.
+// Importul datelor complete aducea ~7,6 MB de HTML în bundle pentru 4 câmpuri.
+import { articlesIndex as articles } from '@/lib/content-index';
 
 type Article = (typeof articles)[number];
 

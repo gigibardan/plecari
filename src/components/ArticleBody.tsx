@@ -5,6 +5,7 @@ import { GYGWidget } from '@/components/GYGWidget';
 import CruiseDirectWidget from '@/components/CruiseDirectWidget';
 import { wrapTables } from '@/lib/html';
 import { wrapImages } from '@/lib/images';
+import { wrapAffiliate } from '@/lib/affiliate';
 
 export type InlineTour = {
   tourId: string;
@@ -41,7 +42,7 @@ export function ArticleBody({ html: rawHtml, tours, locale, cdLinkId }: Props) {
   const defaultLocale = locale === 'en' ? 'en-US' : 'ro-RO';
   // wrapTables inainte de splitByH2: tabelele trebuie sa aiba container
   // indiferent daca articolul e impartit pe sectiuni sau nu.
-  const html = wrapImages(wrapTables(stripLeadingH1(rawHtml)));
+  const html = wrapAffiliate(wrapImages(wrapTables(stripLeadingH1(rawHtml))), locale);
 
   if (!tours || tours.length === 0) {
     return (

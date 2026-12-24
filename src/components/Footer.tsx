@@ -2,52 +2,84 @@
 import {Link} from '@/i18n/navigation';
 import {VERTICALS} from '@/config/verticals';
 
+/**
+ * Verticalele pe care omul le folosește ca să rezerve ceva concret.
+ * Restul (inspirație, ghiduri tematice) intră automat în a doua coloană —
+ * așa, o verticală nouă adăugată în config apare în footer fără să mai
+ * umble nimeni aici.
+ */
+const BOOKING_SLUGS = [
+  'zboruri',
+  'cazari',
+  'asigurari',
+  'inchirieri-auto',
+  'esim-roaming'
+];
+
+/** Partenerii cu care lucrăm efectiv. Doar nume, fără logo-uri (sunt mărci
+ *  înregistrate), dar enumerate pe față — susțin declarația de afiliere. */
+const PARTNERS = [
+  'Booking.com',
+  'GetYourGuide',
+  'Aviasales',
+  'Airalo',
+  'EKTA',
+  'GetRentacar',
+  'AirHelp',
+  'CruiseDirect',
+  'Yesim',
+  'Saily'
+];
+
 export function Footer({locale}: {locale: string}) {
   const l = locale === 'en' ? 'en' : 'ro';
+  const label = (v: (typeof VERTICALS)[number]) =>
+    l === 'en' ? v.label.en : v.label.ro;
 
-  const half = Math.ceil(VERTICALS.length / 2);
-  const col1 = VERTICALS.slice(0, half);
-  const col2 = VERTICALS.slice(half);
+  const booking = VERTICALS.filter((v) => BOOKING_SLUGS.includes(v.slug));
+  const inspire = VERTICALS.filter((v) => !BOOKING_SLUGS.includes(v.slug));
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <div className="site-footer-inner">
+      <div className="site-footer-accent" aria-hidden="true" />
 
+      <div className="site-footer-inner">
         {/* Brand */}
         <div className="footer-brand">
           <span className="brand-name">Plecări</span>
-          <p>
+          <p className="footer-tagline">
             {l === 'en'
-              ? 'Your travel guide — cruises, flights, stays and more.'
-              : 'Ghidul tău de călătorie — croaziere, zboruri, cazări și altele.'}
+              ? 'Independent travel guides — flights, stays, insurance, eSIM and experiences, compared and explained.'
+              : 'Ghiduri de călătorie independente — zboruri, cazări, asigurări, eSIM și experiențe, comparate și explicate pe înțeles.'}
           </p>
           <a href="mailto:contact@plecari.com" className="footer-contact-link">
-            contact@plecari.com
+            <span aria-hidden="true">✉</span> contact@plecari.com
           </a>
         </div>
 
-        {/* Destinations col 1 */}
+        {/* Rezervă */}
         <div className="footer-col">
-          <h3>{l === 'en' ? 'Explore' : 'Explorează'}</h3>
+          <h3>{l === 'en' ? 'Book' : 'Rezervă'}</h3>
           <ul>
-            {col1.map((v) => (
+            {booking.map((v) => (
               <li key={v.slug}>
                 <Link href={`/${v.slug}`} prefetch={false}>
-                  {l === 'en' ? v.label.en : v.label.ro}
+                  {label(v)}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Destinations col 2 */}
+        {/* Inspirație */}
         <div className="footer-col">
-          <h3>&nbsp;</h3>
+          <h3>{l === 'en' ? 'Get inspired' : 'Inspirație'}</h3>
           <ul>
-            {col2.map((v) => (
+            {inspire.map((v) => (
               <li key={v.slug}>
                 <Link href={`/${v.slug}`} prefetch={false}>
-                  {l === 'en' ? v.label.en : v.label.ro}
+                  {label(v)}
                 </Link>
               </li>
             ))}
@@ -64,16 +96,18 @@ export function Footer({locale}: {locale: string}) {
               </Link>
             </li>
             <li>
+              <Link href="/legal/disclosure" prefetch={false}>
+                {l === 'en' ? 'Affiliate links' : 'Afiliere'}
+              </Link>
+            </li>
+            <li>
               <Link href="/legal/confidentialitate" prefetch={false}>
                 {l === 'en' ? 'Privacy' : 'Confidențialitate'}
               </Link>
             </li>
             <li>
-              <Link href="/legal/cookies" prefetch={false}>Cookies</Link>
-            </li>
-            <li>
-              <Link href="/legal/disclosure" prefetch={false}>
-                {l === 'en' ? 'Affiliate links' : 'Afiliere'}
+              <Link href="/legal/cookies" prefetch={false}>
+                Cookies
               </Link>
             </li>
             <li>
@@ -83,17 +117,36 @@ export function Footer({locale}: {locale: string}) {
             </li>
           </ul>
         </div>
+      </div>
 
+      {/* Parteneri */}
+      <div className="footer-partners">
+        <div className="footer-partners-inner">
+          <span className="footer-partners-label">
+            {l === 'en' ? 'We work with' : 'Lucrăm cu'}
+          </span>
+          <ul className="footer-partners-list">
+            {PARTNERS.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="site-footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Plecări.com
-          {' · '}
-          {l === 'en'
-            ? 'Some links are affiliate links — you pay the same price.'
-            : 'Unele linkuri sunt de afiliere — plătești același preț.'}
-        </p>
+        <div className="site-footer-bottom-inner">
+          <p className="footer-copy">
+            © {year} Plecări.com
+          </p>
+          <p className="footer-note">
+            {l === 'en'
+              ? 'Some links are affiliate links — you pay the same price.'
+              : 'Unele linkuri sunt de afiliere — plătești același preț.'}{' '}
+            <Link href="/legal/disclosure" prefetch={false}>
+              {l === 'en' ? 'Details' : 'Detalii'}
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -129,7 +129,7 @@ export default function VerticalHub({ params }: Props) {
             {v.cta.length > 0 && (
               <div className="cta-group">
                 {v.cta.map((c, i) => (
-                  <AffiliateButton key={i} href={c.href}>
+                  <AffiliateButton key={i} href={c.href} variant={i === 0 ? 'solid' : 'ghost'}>
                     {c.label}
                   </AffiliateButton>
                 ))}
@@ -142,7 +142,7 @@ export default function VerticalHub({ params }: Props) {
         {vertical === 'croaziere' && v.cta.length > 0 && (
           <div className="cta-group">
             {v.cta.map((c, i) => (
-              <AffiliateButton key={i} href={c.href}>
+              <AffiliateButton key={i} href={c.href} variant={i === 0 ? 'solid' : 'ghost'}>
                 {c.label}
               </AffiliateButton>
             ))}

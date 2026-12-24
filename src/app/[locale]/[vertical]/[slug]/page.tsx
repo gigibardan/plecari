@@ -221,7 +221,7 @@ export default function ArticlePage({ params }: Props) {
         {a.cta && a.cta.length > 0 && (
           <div className="cta-group">
             {a.cta.map((c, i) => (
-              <AffiliateButton key={i} href={c.href}>
+              <AffiliateButton key={i} href={c.href} variant={i === 0 ? 'solid' : 'ghost'}>
                 {c.label}
               </AffiliateButton>
             ))}

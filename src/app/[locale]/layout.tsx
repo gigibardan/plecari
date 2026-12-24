@@ -11,7 +11,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GYGScript } from '@/components/GYGScript';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { AnalyticsGate } from '@/components/AnalyticsGate';
 import { JsonLd } from '@/components/JsonLd';
 import { websiteSchema, organizationSchema } from '@/lib/schema';
 import { TranslationPathProvider } from '@/lib/translation-context';
@@ -70,6 +70,13 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${fontDisplay.variable} ${fontBody.variable}`}
     >
+      <head>
+        {/* Imaginile din articole vin de pe CDN-ul Unsplash, iar prima imagine
+            are fetchpriority="high" — deschidem conexiunea din timp ca
+            handshake-ul să nu stea pe calea critică a LCP. */}
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body>
         <JsonLd data={[websiteSchema(), organizationSchema()]} />
         <NextIntlClientProvider>
@@ -80,11 +87,10 @@ export default async function LocaleLayout({
               <Footer locale={locale} />
               <CookieConsent />
               <GYGScript />
+              <AnalyticsGate gaId="G-HTF361X0TW" />
             </TranslationPathProvider>
           </ConsentProvider>
         </NextIntlClientProvider>
-
-        <GoogleAnalytics gaId="G-HTF361X0TW" />
       </body>
     </html>
   );

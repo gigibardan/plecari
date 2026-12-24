@@ -20,39 +20,35 @@
 
 import { existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildManifest, writeManifest, ARCHIVE_DIR } from './images-manifest.mjs';
+import { buildManifest, writeManifest, archiveUrl, ARCHIVE_DIR } from './images-manifest.mjs';
 
 const PHOTOS_DIR = join(ARCHIVE_DIR, 'photos');
 const WIDTH = 2400;          // mult peste cei 1440 la care afișăm
-const QUALITY = 85;
 const CONCURRENCY = 6;       // blând cu CDN-ul lor
 const RETRIES = 3;
-
-const url = (id) =>
-  `https://images.unsplash.com/${id}?w=${WIDTH}&q=${QUALITY}&fm=jpg&fit=max`;
 
 const mb = (n) => (n / 1048576).toFixed(1);
 
 async function download(photo) {
-  const dest = join(PHOTOS_DIR, `${photo.id}.jpg`);
+  const dest = join(PHOTOS_DIR, `${photo.key}.jpg`);
   if (existsSync(dest) && statSync(dest).size > 10_000) {
     return { id: photo.id, status: 'sarit', bytes: statSync(dest).size };
   }
   let lastErr;
   for (let attempt = 1; attempt <= RETRIES; attempt++) {
     try {
-      const res = await fetch(url(photo.id), { redirect: 'follow' });
+      const res = await fetch(archiveUrl(photo, WIDTH), { redirect: 'follow' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.length < 10_000) throw new Error(`prea mic (${buf.length} octeți)`);
       writeFileSync(dest, buf);
-      return { id: photo.id, status: 'descărcat', bytes: buf.length };
+      return { key: photo.key, status: 'descărcat', bytes: buf.length };
     } catch (err) {
       lastErr = err;
       if (attempt < RETRIES) await new Promise((r) => setTimeout(r, 800 * attempt));
     }
   }
-  return { id: photo.id, status: 'EȘUAT', error: String(lastErr?.message || lastErr) };
+  return { key: photo.key, status: 'EȘUAT', error: String(lastErr?.message || lastErr) };
 }
 
 async function run() {
@@ -60,7 +56,8 @@ async function run() {
 
   const photos = buildManifest();
   writeManifest(photos);
-  console.log(`Inventar: ${photos.length} fotografii unice.`);
+  const bySource = photos.reduce((a, p) => ((a[p.source] = (a[p.source] || 0) + 1), a), {});
+  console.log(`Inventar: ${photos.length} fotografii unice (${Object.entries(bySource).map(([s, n]) => `${s}: ${n}`).join(', ')}).`);
   console.log(`Descarc în ${PHOTOS_DIR}/ la max ${WIDTH}px...\n`);
 
   const results = [];
@@ -74,7 +71,7 @@ async function run() {
       results.push(r);
       done++;
       if (r.status === 'EȘUAT') {
-        console.log(`  ✗ ${r.id}  ${r.error}`);
+        console.log(`  ✗ ${r.key}  ${r.error}`);
       } else if (done % 25 === 0 || done === photos.length) {
         console.log(`  ${String(done).padStart(4)}/${photos.length}`);
       }
@@ -97,8 +94,8 @@ async function run() {
   if (failed.length) {
     console.log(`\n⚠ Fotografii care nu s-au putut descărca:`);
     for (const f of failed) {
-      const p = photos.find((x) => x.id === f.id);
-      console.log(`  ${f.id}  (${f.error})`);
+      const p = photos.find((x) => x.key === f.key);
+      console.log(`  ${f.key}  (${f.error})`);
       console.log(`     folosită în: ${p.usedIn.slice(0, 3).join(', ')}`);
     }
     console.log(`\n  Dacă motivul e 404, poza a fost ștearsă de pe Unsplash și`);

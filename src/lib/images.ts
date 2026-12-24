@@ -31,14 +31,45 @@ export const FIGURE_H = 675;
 // tăietura să fie blândă.
 
 /**
- * Rescrie un URL de pe CDN-ul Unsplash la parametrii noștri.
+ * Cele două surse de fotografii. Amândouă stau pe Imgix, deci acceptă aceiași
+ * parametri de redimensionare și `auto=format` (servesc AVIF către browserele
+ * care îl acceptă, WebP către restul) — verificat pe ambele.
+ *
+ * Unsplash e mai bun la peisaje și locuri; Pexels are mai multă variație la
+ * temele abstracte (asigurări, plăți, telefon), unde Unsplash e sărac.
+ */
+type PhotoSource = 'unsplash' | 'pexels';
+type CdnPhoto = { source: PhotoSource; pathname: string };
+
+const CDN_PATTERNS: ReadonlyArray<[PhotoSource, RegExp]> = [
+  ['unsplash', /^https:\/\/images\.unsplash\.com(\/(?:photo|premium_photo)-[^?#]+)/i],
+  ['pexels', /^https:\/\/images\.pexels\.com(\/photos\/[^?#]+)/i]
+];
+
+/** Recunoaște un URL de pe oricare dintre CDN-urile noastre. */
+export function matchCdnPhoto(src: string): CdnPhoto | null {
+  for (const [source, re] of CDN_PATTERNS) {
+    const m = src.match(re);
+    if (m) return { source, pathname: m[1] };
+  }
+  return null;
+}
+
+/**
+ * Rescrie un URL de pe CDN la parametrii noștri.
  * Orice parametri existenți (`?w=900&q=80`) sunt înlocuiți, nu completați,
  * ca să nu rămână combinații contradictorii din articolele vechi.
  */
-function unsplashUrl(pathname: string, w: number): string {
+function cdnUrl(photo: CdnPhoto, w: number): string {
   const h = Math.round((w * FIGURE_H) / FIGURE_W);
+  if (photo.source === 'pexels') {
+    return (
+      `https://images.pexels.com${photo.pathname}` +
+      `?auto=format&cs=tinysrgb&w=${w}&h=${h}&fit=crop`
+    );
+  }
   return (
-    `https://images.unsplash.com${pathname}` +
+    `https://images.unsplash.com${photo.pathname}` +
     `?w=${w}&h=${h}&fit=crop&crop=entropy&q=75&auto=format`
   );
 }
@@ -97,17 +128,14 @@ export function wrapImages(html: string): string {
 
       let imgTag: string;
 
-      const unsplash = rawSrc.match(
-        /^https:\/\/images\.unsplash\.com(\/(?:photo|premium_photo)-[^?#]+)/i
-      );
+      const photo = matchCdnPhoto(rawSrc);
 
-      if (unsplash) {
-        const pathname = unsplash[1];
+      if (photo) {
         const srcset = SRCSET_WIDTHS.map(
-          (w) => `${escapeAttr(unsplashUrl(pathname, w))} ${w}w`
+          (w) => `${escapeAttr(cdnUrl(photo, w))} ${w}w`
         ).join(', ');
         imgTag =
-          `<img src="${escapeAttr(unsplashUrl(pathname, FIGURE_W))}"` +
+          `<img src="${escapeAttr(cdnUrl(photo, FIGURE_W))}"` +
           ` srcset="${srcset}"` +
           ` sizes="(max-width: 768px) 100vw, 720px"` +
           ` width="${FIGURE_W}" height="${FIGURE_H}"` +

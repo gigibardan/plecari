@@ -17,22 +17,16 @@
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildManifest, ARCHIVE_DIR } from './images-manifest.mjs';
+import { buildManifest, viewUrl, VIEW_W, VIEW_H, ARCHIVE_DIR } from './images-manifest.mjs';
 
-// aceiași parametri ca FIGURE_W / FIGURE_H din src/lib/images.ts
-const W = 1200;
-const H = 675;
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 15000;
-
-const liveUrl = (id) =>
-  `https://images.unsplash.com/${id}?w=${W}&h=${H}&fit=crop&crop=entropy&q=75&auto=format`;
 
 async function check(photo) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(liveUrl(photo.id), {
+    const res = await fetch(viewUrl(photo), {
       method: 'GET',
       headers: { Range: 'bytes=0-2048' }, // doar începutul, nu toată poza
       signal: ctrl.signal
@@ -54,7 +48,7 @@ async function check(photo) {
 
 async function run() {
   const photos = buildManifest();
-  console.log(`Verific ${photos.length} fotografii la ${W}×${H}...\n`);
+  console.log(`Verific ${photos.length} fotografii la ${VIEW_W}×${VIEW_H}...\n`);
 
   const results = [];
   const queue = [...photos];
@@ -85,9 +79,9 @@ async function run() {
 
   console.log(`\n⚠ FOTOGRAFII STRICATE — trebuie înlocuite:\n`);
   for (const b of broken) {
-    const copie = join(ARCHIVE_DIR, 'photos', `${b.id}.jpg`);
+    const copie = join(ARCHIVE_DIR, 'photos', `${b.key}.jpg`);
     const amCopie = existsSync(copie);
-    console.log(`  ${b.id}`);
+    console.log(`  ${b.key}  [${b.source}]`);
     console.log(`     motiv     : ${b.reason}`);
     console.log(`     apare în  : ${b.usedIn.join(', ')}`);
     console.log(`     copie local: ${amCopie ? `DA → ${copie}` : 'NU (pierdută definitiv)'}`);

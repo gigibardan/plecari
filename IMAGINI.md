@@ -8,12 +8,34 @@ Cum funcționează, cum se verifică, ce faci când se strică ceva.
 
 | | |
 |---|---|
-| Fotografii unice | **432** |
+| Fotografii unice | **474** — 432 Unsplash, 42 Pexels |
 | Apariții în articole | **1.158**, în 364 de articole |
 | Plus | 7 fundaluri scrise direct în cod (homepage, widget croaziere) |
-| De unde se servesc | CDN-ul Unsplash (`images.unsplash.com`) |
+| De unde se servesc | `images.unsplash.com` și `images.pexels.com` |
 | Cost | 0 € |
 | Copie locală | `image-archive/photos/` — nu intră în git |
+
+## Două surse, și de ce
+
+Amândouă stau pe Imgix, deci acceptă aceiași parametri și `auto=format`
+(servesc AVIF browserelor care îl acceptă, WebP restului). `src/lib/images.ts`
+le recunoaște pe amândouă și produce exact același `<figure>`.
+
+Împărțirea nu e întâmplătoare:
+
+- **Unsplash** e mai bun la peisaje, orașe, arhitectură — lucrurile care au
+  un subiect vizual. Veneția, San Siro, Santorini.
+- **Pexels** are mult mai multă variație la temele abstracte: asigurări,
+  plăți, eSIM, drepturile pasagerului. Acolo Unsplash e sărac, și de-aia
+  ajunsesem să refolosim aceeași poză în 18 articole.
+
+Licențele sunt practic identice: folosire comercială liberă, fără atribuire
+obligatorie, irevocabile. Ambele interzic revânzarea copiilor nemodificate și
+folosirea într-un logo sau într-o denumire comercială. **Atenție:** dacă
+vreodată integrezi prin API-ul lor (oricare dintre ele), atribuirea devine
+obligatorie. Noi alegem manual, deci nu ne atinge.
+
+Creditele le dăm oricum, pentru consecvență: `— Foto: Nume / Pexels`.
 
 Site-ul **nu** folosește copiile locale. Ele sunt plasa de siguranță.
 
@@ -45,8 +67,9 @@ npm run images:check      # verifică dacă toate mai sunt vii
 ### `images:manifest`
 
 Scanează `content/**/*.mdx` și `src/**/*.tsx` și scrie
-`image-archive/manifest.json`: pentru fiecare fotografie — ID-ul, fotograful,
-textele alternative și **în ce articole apare**.
+`image-archive/manifest.json`: pentru fiecare fotografie — cheia, **sursa**
+(unsplash sau pexels), calea de pe CDN, fotograful, textele alternative și
+**în ce articole apare**.
 
 Ultima informație e cea care contează când ceva se strică: știi imediat ce ai
 de reparat, fără să cauți prin 366 de articole.
@@ -59,7 +82,7 @@ inventarul actualizat după ce ai adăugat articole.
 Descarcă fiecare fotografie la **max 2400px, calitate 85** (afișăm la cel
 mult 1440px, deci e cu mult peste nevoie) în `image-archive/photos/`.
 
-- ~360 MB pentru toate cele 432
+- ~400 MB pentru toate cele 474
 - **reluabil** — ce există deja se sare, deci îl poți opri și reporni
 - 6 descărcări simultane, cu 3 reîncercări fiecare
 
@@ -114,17 +137,23 @@ grep -rn "photo-1693517343607" content/articles/
 
 Metoda care a funcționat pentru cele 432, inclusiv capcanele:
 
-1. Caută pe `unsplash.com/s/photos/<două cuvinte>?license=free&orientation=landscape`
+1. Caută pe una dintre:
+   - `unsplash.com/s/photos/<două cuvinte>?license=free&orientation=landscape`
+   - `pexels.com/search/<două cuvinte>/?orientation=landscape`
 
    **Două cuvinte, nu trei.** `greek food` dă ~1.500 de rezultate;
    `greek food mezze` dă unul singur.
+
+   Pentru locuri, începe cu Unsplash. Pentru teme abstracte, cu Pexels.
 
 2. **Alege uitându-te la poze**, nu după textul alternativ. Textele de pe
    Unsplash sunt generate automat și spun lucruri ca „a view of a body of
    water" — inutile.
 
-3. Folosește doar URL-uri care conțin `/photo-`. Cele cu `premium_photo-`
-   sau `@gettyimages` **nu** sunt gratuite.
+3. Pe Unsplash, folosește doar URL-uri care conțin `/photo-`. Cele cu
+   `premium_photo-` sau `@gettyimages` **nu** sunt gratuite.
+   Pe Pexels, forma scurtă `/photos/<id>/pexels-photo-<id>.jpeg` funcționează
+   întotdeauna, deci e de ajuns ID-ul numeric.
 
 4. **Atenție la orașe care seamănă.** Căutarea „Sicily italy" întoarce în
    mare parte Cinque Terre; „Tirana albania" întoarce Berat și Sarandë.
@@ -132,7 +161,13 @@ Metoda care a funcționat pentru cele 432, inclusiv capcanele:
 
 5. Verifică că se încarcă la 1200×675 înainte s-o pui în articol.
 
-6. **Legenda descrie ce se vede în poză, nu ce ți-ai dori să se vadă.** Dacă
+6. **Evită mărcile vizibile.** La croaziere, jumătate din rezultatele Pexels
+   aveau numele companiei scris pe cocă (MSC, Costa, Norwegian, Azamara) —
+   nu le folosim, ar părea că recomandăm o anumită companie. La fel, evită
+   fețele în prim-plan: persoanele identificabile au drepturi de imagine
+   separate de licența fotografiei.
+
+7. **Legenda descrie ce se vede în poză, nu ce ți-ai dori să se vadă.** Dacă
    Unsplash n-are monumentul exact, scrie o legendă generică. Mai bine
    generic decât fals — la auditul din decembrie 2026 am găsit ~25 de poze
    vechi care se încărcau perfect dar arătau altceva decât spunea legenda:
@@ -190,6 +225,30 @@ poate verifica prin comparație pagină cu pagină, exact ca la celelalte
 schimbări.
 
 ---
+
+## Cât de des se repetă o fotografie
+
+În decembrie 2026, 15 fotografii ajunseseră în 8 sau mai multe articole
+fiecare — una singură în 18. Acoperau 112 articole, iar în 65 dintre ele
+**toate** imaginile erau din acel lot. Nu e o problemă de SEO, dar cine
+citește două ghiduri de asigurări vede aceeași poză de două ori, și începe
+să arate a stoc.
+
+S-au înlocuit 118 apariții cu 42 de fotografii noi de pe Pexels. Acum:
+
+| | Înainte | După |
+|---|---|---|
+| Poze în 8+ articole | 15 | 4 |
+| Articole atinse | 112 | 32 |
+| Articole unde toate pozele se repetă | 65 | 3 |
+
+Cele 4 rămase sunt **intenționat** lăsate: Santorini, Cracovia, Istanbul și
+litoralul bulgăresc. Într-un articol despre Cracovia, Piața Centrală
+repetată e firească; o poză generică de aeroport în locul ei ar fi mai rău.
+
+Regula de urmărit: dacă o poză ajunge în mai mult de 4-5 articole **și nu e
+despre un loc anume**, e momentul să cauți alternative. `images:manifest`
+îți arată în ce articole apare fiecare.
 
 ## Note
 

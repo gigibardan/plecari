@@ -55,3 +55,7 @@ next-env.d.ts
 # fișiere llms — generate la build de scripts/generate-llms.js
 /public/llms.txt
 /public/llms-full.txt
+
+# arhiva locală de imagini — ~360 MB, nu intră în git
+# se reface cu: npm run images:archive  (vezi IMAGINI.md)
+/image-archive/photos/

@@ -13,7 +13,10 @@
     "upload": "opennextjs-cloudflare upload",
     "preview": "opennextjs-cloudflare preview",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
-    "build:index": "node scripts/generate-index.js"
+    "build:index": "node scripts/generate-index.js",
+    "images:manifest": "node scripts/images-manifest.mjs",
+    "images:archive": "node scripts/images-archive.mjs",
+    "images:check": "node scripts/images-check.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.10",
